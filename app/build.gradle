@@ -2,6 +2,8 @@ plugins {
     id 'com.android.application'
 }
 
+def versions = new groovy.json.JsonSlurper().parse(file('src/main/assets/version.json'))
+
 android {
     namespace 'com.rentschler.riceandshine'
     compileSdk 34
@@ -10,8 +12,22 @@ android {
         applicationId 'com.rentschler.riceandshine'
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode versions.native as int
+        versionName "1.${versions.native}"
+    }
+
+    // Fixed key so every build can install over the previous one (keeps your data).
+    signingConfigs {
+        fixed {
+            storeFile file('release.keystore')
+            storePassword 'riceandshine'
+            keyAlias 'riceandshine'
+            keyPassword 'riceandshine'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+        release { signingConfig signingConfigs.fixed }
     }
 
     compileOptions {

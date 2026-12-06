@@ -8,7 +8,7 @@
 :root{
   --bg:#FBF8F3; --card:#FFFFFF; --ink:#1F1B17; --muted:#8C847A; --line:#EEE8DF;
   --accent:#FF6B4A; --accent-soft:#FFEDE7;
-  --rice:#FF6B4A; --kettle:#3D8BFD; --micro:#8B5CF6; --nocook:#22A06B;
+  --rice:#FF6B4A; --kettle:#3D8BFD; --micro:#8B5CF6; --nocook:#22A06B; --grill:#C2410C;
   --r:22px; --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.34,1.56,.64,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
@@ -18,8 +18,8 @@ body{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 .view{flex:1;overflow-y:auto;overflow-x:hidden;padding:20px 20px 120px;-webkit-overflow-scrolling:touch}
-.view.enter{animation:viewIn .45s var(--ease) both}
-.view.enter-back{animation:viewBack .45s var(--ease) both}
+.view.enter{animation:viewIn .45s var(--ease) backwards}
+.view.enter-back{animation:viewBack .45s var(--ease) backwards}
 @keyframes viewIn{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
 @keyframes viewBack{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 .press{transition:transform .18s var(--ease)}
@@ -175,6 +175,106 @@ nav button.on svg{color:var(--accent)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;opacity:0;transition:all .35s var(--ease);z-index:50;pointer-events:none;white-space:nowrap}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+
+/* ---------- Nav plus ---------- */
+nav button.plus{flex:0 0 58px;margin:0 4px}
+nav button.plus span{width:46px;height:46px;border-radius:16px;background:var(--accent);display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px -6px rgba(255,107,74,.8);transition:transform .3s var(--spring)}
+nav button.plus:active span{transform:rotate(90deg) scale(.92)}
+nav button.plus svg{color:#fff!important}
+
+/* ---------- Stash custom ---------- */
+.addrow{display:flex;gap:8px;margin-top:16px}
+.addrow input{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font:inherit;font-size:15px;outline:0;color:var(--ink)}
+.addrow input:focus,.fld:focus,.irow input:focus,.srow textarea:focus,.srow input:focus{border-color:var(--ink)}
+.addrow button{background:var(--ink);color:#fff;border-radius:14px;padding:0 18px;font-weight:800}
+.pchip.mine{background:var(--ink);border-color:var(--ink);color:#fff;display:inline-flex;align-items:center;gap:6px;animation:jump .4s var(--spring) both}
+.pchip.mine i{font-style:normal;opacity:.6;font-size:12px}
+.lbl{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+
+/* ---------- Editor ---------- */
+.emos{display:flex;gap:8px;overflow-x:auto;margin:16px -20px 0;padding:4px 20px;scrollbar-width:none}
+.emos::-webkit-scrollbar{display:none}
+.emos button{flex:none;width:52px;height:52px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:26px;transition:all .25s var(--spring)}
+.emos button.on{border:2px solid var(--accent);background:var(--accent-soft);transform:scale(1.08)}
+.fld{width:100%;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font:inherit;font-size:16px;outline:0;color:var(--ink);resize:none}
+.fld.big{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:14px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700;transition:all .25s var(--ease)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stepper{display:inline-flex;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stepper button{width:44px;height:44px;font-size:20px;font-weight:700}
+.stepper b{min-width:30px;text-align:center;font-size:17px}
+.irow{display:grid;grid-template-columns:1fr 1fr 84px 36px;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:8px;animation:rise .35s var(--ease) both}
+.irow input{width:100%;min-width:0;border:1px solid transparent;background:var(--bg);border-radius:10px;padding:10px;font:inherit;font-size:15px;outline:0;color:var(--ink)}
+.irow .nm{grid-column:1/4;font-weight:600}
+.irow .pr{position:relative}
+.irow .pr::before{content:"₱";position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;font-weight:700}
+.irow .pr input{padding-left:22px}
+.irow .pr.unk input::placeholder{color:var(--accent)}
+.irow .x,.srow .x{width:36px;height:40px;border-radius:10px;color:var(--muted);font-size:20px}
+.irow .hint{grid-column:1/5;font-size:11px;color:var(--muted);font-weight:600;padding:0 4px}
+.srow{display:grid;grid-template-columns:28px 1fr 36px;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:8px;animation:rise .35s var(--ease) both}
+.srow .n{width:28px;height:28px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;display:grid;place-items:center}
+.srow textarea{width:100%;border:1px solid transparent;background:var(--bg);border-radius:10px;padding:10px;font:inherit;font-size:15px;outline:0;resize:none;min-height:64px;color:var(--ink)}
+.srow .mins{grid-column:2/3;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.srow .mins input{width:76px;border:1px solid transparent;background:var(--bg);border-radius:10px;padding:8px 10px;font:inherit;font-size:15px;outline:0;color:var(--ink)}
+.addbtn{width:100%;padding:13px;border:1.5px dashed #D8CFC3;border-radius:16px;font-weight:700;color:var(--muted);font-size:14px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.quick button{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sumbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:15;background:var(--ink);color:#fff;border-radius:22px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:10px;animation:ctaIn .6s var(--spring) .2s both}
+.sumbar .s{flex:1;font-size:13px;color:#BDB5AA;font-weight:600;line-height:1.3}
+.sumbar .s b{display:block;color:#fff;font-size:17px;letter-spacing:-.02em}
+.sumbar button{background:var(--accent);color:#fff;padding:14px 18px;border-radius:16px;font-weight:800;font-size:15px}
+.err{color:var(--accent);font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+.danger{display:block;margin:28px auto 0;color:var(--accent);font-weight:700;font-size:14px;padding:10px}
+
+/* ---------- Appraisal ---------- */
+.score{margin-top:16px;background:var(--ink);color:#fff;border-radius:30px;padding:22px;display:flex;align-items:center;gap:18px;overflow:hidden;position:relative}
+.score .ringw{position:relative;width:116px;height:116px;flex:none}
+.score svg{width:100%;height:100%;transform:rotate(-90deg)}
+.score circle{fill:none;stroke-width:10;stroke-linecap:round}
+.score .bg{stroke:rgba(255,255,255,.1)}
+.score .fg{transition:stroke-dashoffset 1.4s var(--ease)}
+.score .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score .num b{font-size:38px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score .num span{font-size:10px;color:#9A9188;font-weight:800;letter-spacing:.08em}
+.score small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#FFB39F;font-weight:800}
+.score h2{font-size:22px;letter-spacing:-.02em;margin:4px 0;line-height:1.15}
+.score p{font-size:13px;color:#BDB5AA;line-height:1.4}
+.acard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px;animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+.acard h3{font-size:15px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.acard h3 span{font-size:20px;letter-spacing:-.03em}
+.brow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:10px;font-size:13px}
+.brow .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .v{font-weight:800;text-align:right;white-space:nowrap}
+.brow .v small{font-weight:700;color:var(--muted);font-size:10px;margin-left:4px;text-transform:uppercase}
+.brow .track{grid-column:1/3;height:7px;border-radius:7px;background:var(--bg);overflow:hidden}
+.brow .track i{display:block;height:100%;border-radius:7px;background:var(--accent);width:0;transition:width 1s var(--ease)}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
+.kv:first-of-type{border-top:0}
+.kv b{white-space:nowrap}
+.issue{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.issue:first-of-type{border-top:0}
+.issue .ic{font-size:18px;flex:none}
+.issue p{color:var(--muted);font-size:13px;margin-top:2px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;background:var(--bg);color:var(--muted)}
+.pill.ok{background:#E3F5EC;color:var(--nocook)}
+.minis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;animation:rise .5s var(--ease) both}
+.mini span{font-size:10px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.mini b{display:block;font-size:19px;letter-spacing:-.02em;margin-top:2px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btns button{flex:1;padding:16px;border-radius:18px;font-weight:800;font-size:15px}
+.btns .a{background:var(--card);border:1px solid var(--line)}
+.btns .b{background:var(--accent);color:#fff}
+.chipbtn{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:10px 14px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:800}
+
+
+.updbar{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--accent-soft);border-radius:18px;padding:12px 14px;margin:4px 0 12px;font-size:20px;animation:rise .5s var(--spring) both}
+.updbar span{flex:1;font-size:12px;color:var(--muted);font-weight:600;line-height:1.3}
+.updbar span b{display:block;color:var(--ink);font-size:14px}
+.updbar i{font-style:normal;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:8px 12px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -183,132 +283,21 @@ nav button.on svg{color:var(--accent)}
 <nav id="nav">
   <button data-go="#/" class="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-go="#/pantry" class="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v1M9 14v2"/></svg>My Stash</button>
+  <button data-go="#/new" class="press plus" aria-label="Create recipe"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button data-go="#/saved" class="press"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Saved</button>
 </nav>
 <div class="toast" id="toast"></div>
 
+<script src="recipes.js"></script>
 <script>
-/* ================= DATA ================= */
+/* ================= CONSTANTS ================= */
 const APPL = {
-  rice:  {name:"Rice cooker", emoji:"🍚", color:"var(--rice)",  soft:"#FFEDE7"},
-  kettle:{name:"Kettle",      emoji:"🫖", color:"var(--kettle)",soft:"#E6F0FF"},
-  micro: {name:"Microwave",   emoji:"📦", color:"var(--micro)", soft:"#F0EAFF"},
-  nocook:{name:"No-cook",     emoji:"🥪", color:"var(--nocook)",soft:"#E3F5EC"}
+  rice:  {name:"Rice cooker", emoji:"🍚", color:"var(--rice)",  soft:"#FFEDE7", w:0.6},
+  kettle:{name:"Kettle",      emoji:"🫖", color:"var(--kettle)",soft:"#E6F0FF", w:1.5},
+  micro: {name:"Microwave",   emoji:"📦", color:"var(--micro)", soft:"#F0EAFF", w:1.0},
+  nocook:{name:"No-cook",     emoji:"🥪", color:"var(--nocook)",soft:"#E3F5EC", w:0},
+  grill: {name:"Camp grill",  emoji:"🔥", color:"var(--grill)", soft:"#FDEBDD", w:0}
 };
-// ingredient: [name, qty, pantryKey|null]  (null = basic staple, ignored in matching)
-// step: [text, timerSeconds?]
-const R = [
-{id:"chicken-rice",a:"rice",e:"🍗",n:"One-Pot Chicken Rice",t:35,c:90,s:1,d:"Easy",
- desc:"Hainanese-style comfort: ginger-garlic rice cooked right under juicy chicken. One button, one pot.",
- i:[["Rice","1 cup","rice"],["Chicken thigh or leg","1 pc","chicken"],["Garlic, minced","3 cloves","garlic"],["Ginger, sliced","1 thumb","ginger"],["Chicken cube","½ pc","cube"],["Oil","1 tbsp",null],["Salt & pepper","to taste",null],["Soy sauce, to serve","2 tbsp","soy"]],
- st:[["Wash the rice 2–3 times until the water runs mostly clear. Drain."],["Add water to the 1-cup line, then spoon out about 2 tbsp — the chicken adds its own juices."],["Stir in garlic, ginger, oil and the crumbled chicken cube."],["Rub the chicken with salt and pepper and lay it skin-side up on top of the rice."],["Close the lid and press COOK. Let it run until it clicks to WARM.",1800],["Keep the lid closed and let it rest on WARM so the rice finishes steaming.",600],["Check the chicken is cooked through (no pink near the bone). If not, press COOK again for 10 minutes. Slice and serve with soy sauce + calamansi."]],
- tip:"Cut the chicken into 2–3 pieces if it's thick — it cooks through more evenly."},
-{id:"arroz-caldo",a:"rice",e:"🥣",n:"Rice Cooker Arroz Caldo",t:50,c:70,s:2,d:"Easy",
- desc:"Gingery chicken rice porridge — the cure for rainy days and exam weeks.",
- i:[["Rice (or half glutinous rice)","½ cup","rice"],["Chicken wings or thigh","2 pcs","chicken"],["Ginger, julienned","1 thumb","ginger"],["Garlic, minced","4 cloves","garlic"],["Onion, chopped","½ pc","onion"],["Chicken cube","1 pc","cube"],["Water","4 cups",null],["Fish sauce (patis)","1–2 tbsp","patis"],["Hard-boiled egg (optional)","1 pc","egg"],["Green onion","1 stalk","greenonion"]],
- st:[["Rinse the rice once. Put it in the pot with chicken, ginger, garlic, onion, chicken cube and water. Keep it under half full so it won't boil over."],["Close the lid and press COOK.",900],["Open, stir well so nothing sticks to the bottom, and close again.",900],["Stir again. If the cooker has switched to WARM, press COOK again. It's done when the rice has burst and it's thick.",900],["Season with patis to taste. Top with sliced egg, green onion and toasted garlic if you have it."]],
- tip:"Porridge foams. Leave a gap of at least half the pot and stay nearby while it boils."},
-{id:"cornedbeef-rice",a:"rice",e:"🥫",n:"Corned Beef Rice",t:30,c:75,s:1,d:"Easy",
- desc:"Canned corned beef steamed into rice. Salty, savoury, zero effort.",
- i:[["Rice","1 cup","rice"],["Corned beef","1 small can","cornedbeef"],["Onion, chopped","½ pc","onion"],["Garlic, minced","2 cloves","garlic"],["Black pepper","pinch",null],["Egg (optional)","1 pc","egg"]],
- st:[["Wash the rice and add water to the 1-cup line."],["Spoon the corned beef, onion and garlic on top. Don't stir yet."],["Press COOK and wait for the click to WARM.",1500],["Crack the egg on top (optional), close the lid and let it sit on WARM.",600],["Fluff everything together, add pepper and serve. For a firmer egg, press COOK once more."]],
- tip:"Add a splash of soy sauce or a few drops of calamansi to cut the richness."},
-{id:"spam-egg-rice",a:"rice",e:"🍳",n:"Luncheon Meat & Egg Rice",t:30,c:80,s:1,d:"Easy",
- desc:"Silog energy without a frying pan. Luncheon meat cooks right on top of the rice.",
- i:[["Rice","1 cup","rice"],["Luncheon meat, sliced","½ can","luncheon"],["Egg","1 pc","egg"],["Soy sauce","1 tsp","soy"],["Green onion (optional)","1 stalk","greenonion"]],
- st:[["Wash the rice and add water to the 1-cup line."],["Lay the luncheon meat slices on top of the rice."],["Press COOK and wait for the click to WARM.",1500],["Crack the egg on top, drizzle soy sauce, close the lid and rest on WARM.",600],["If you like a set yolk, press COOK again for a few minutes. Top with green onion."]],
- tip:"Hotdogs or longganisa (pre-cooked) work the same way."},
-{id:"sardines-misua",a:"rice",e:"🍜",n:"Sardines Misua Soup",t:20,c:50,s:2,d:"Easy",
- desc:"The classic budget soup. Sardines in tomato sauce + misua noodles, done in 20.",
- i:[["Sardines in tomato sauce","1 can","sardines"],["Misua noodles","1 bundle","misua"],["Water","2½ cups",null],["Onion, sliced","½ pc","onion"],["Garlic, minced","2 cloves","garlic"],["Egg (optional)","1 pc","egg"],["Patis / salt","to taste","patis"]],
- st:[["Put water, onion and garlic in the rice cooker pot. Press COOK.",600],["When it's boiling, add the sardines with their sauce. Break them up gently.",180],["If using egg, beat it and pour it in slowly while stirring.",120],["Add the misua and stir — it only needs about 2 minutes.",120],["Season with patis, switch to WARM and serve hot."]],
- tip:"Misua soaks up soup fast — add it right before eating."},
-{id:"tinola",a:"rice",e:"🍲",n:"Chicken Tinola",t:45,c:110,s:2,d:"Medium",
- desc:"Clear ginger chicken soup with sayote and malunggay. Tastes like home.",
- i:[["Chicken, cut up","300 g","chicken"],["Ginger, sliced","1 thumb","ginger"],["Garlic, minced","3 cloves","garlic"],["Onion, sliced","½ pc","onion"],["Sayote or green papaya, wedges","1 pc","sayote"],["Malunggay leaves","1 handful","malunggay"],["Water","3 cups",null],["Fish sauce (patis)","1–2 tbsp","patis"],["Oil","1 tbsp",null]],
- st:[["Press COOK with the empty pot and oil. Add garlic, onion and ginger and stir with a wooden spoon until fragrant.",180],["Add the chicken and patis. Stir for a few minutes until the outside turns pale.",300],["Pour in the water, close the lid and let it boil.",1200],["Add the sayote. If the cooker switched to WARM, press COOK again.",600],["Check the chicken is cooked through and the sayote is tender. Add malunggay, season with patis and serve."]],
- tip:"Sautéing in a rice cooker only works on COOK mode — if it flips to WARM, wait a minute and press again."},
-{id:"champorado",a:"rice",e:"🍫",n:"Champorado",t:40,c:60,s:2,d:"Easy",
- desc:"Chocolate rice porridge. Breakfast, merienda or 2 AM study fuel.",
- i:[["Glutinous rice (malagkit)","½ cup","glutinous"],["Tablea (or 3 tbsp cocoa powder)","2 pcs","cocoa"],["Water","3 cups",null],["Sugar","3–4 tbsp","sugar"],["Evaporated milk, to serve","¼ cup","milk"]],
- st:[["Rinse the glutinous rice. Put it in the pot with water and tablea."],["Press COOK.",900],["Stir well — scrape the bottom so it doesn't stick.",900],["Stir again. Press COOK again if it switched to WARM. Cook until thick and the rice is soft.",600],["Stir in sugar until dissolved. Serve with a swirl of milk (and tuyo if you're brave)."]],
- tip:"It thickens a lot as it cools — add a splash of hot water to loosen leftovers."},
-{id:"steamed-egg",a:"rice",e:"🥚",n:"Silky Steamed Egg",t:20,c:25,s:1,d:"Easy",
- desc:"Korean-style soft egg custard. Steam it on the tray while your rice cooks.",
- i:[["Eggs","2 pcs","egg"],["Water","½ cup",null],["Salt","¼ tsp",null],["Green onion","1 stalk","greenonion"],["Sesame oil (optional)","few drops",null]],
- st:[["Beat the eggs with water and salt until smooth. Pour through a strainer into a heatproof bowl for a silkier result."],["Set the bowl on the steamer tray. Add about 1 cup of water to the pot (or steam it over rice that's cooking)."],["Close the lid and press COOK. Steam until the center is set and jiggly.",1080],["Top with green onion and sesame oil. Eat with rice."]],
- tip:"Cover the bowl with a small plate so steam droplets don't make the top bumpy."},
-{id:"boiled-eggs",a:"rice",e:"🥚",n:"Steamed 'Boiled' Eggs",t:15,c:30,s:1,d:"Easy",
- desc:"Perfect eggs without a stove. Meal prep a batch for the week.",
- i:[["Eggs","2–6 pcs","egg"],["Water","1 cup",null]],
- st:[["Pour 1 cup water into the pot and place the eggs on the steamer tray."],["Close and press COOK. Start the timer once you see steam: 7 min for jammy, 12 for hard.",720],["Move the eggs to cold water for a few minutes, then peel."]],
- tip:"Hard-boiled eggs keep in the fridge for about a week unpeeled."},
-{id:"pancake",a:"rice",e:"🥞",n:"Giant Rice Cooker Pancake",t:45,c:70,s:3,d:"Medium",
- desc:"A fluffy, cake-thick pancake the size of your pot. Share it… or don't.",
- i:[["Pancake mix","1½ cups","pancakemix"],["Egg","1 pc","egg"],["Milk or water","per box","milk"],["Butter or oil, for greasing","1 tbsp",null],["Syrup or condensed milk","to serve",null]],
- st:[["Grease the inside of the pot well, including the sides."],["Mix the batter as the box says. Pour it into the pot and tap to level."],["Press COOK. It'll flip to WARM after a while — that's normal.",900],["Press COOK again.",900],["Press COOK one more time if needed. It's done when a toothpick comes out clean.",600],["Flip the pot over a plate to release. Top and slice."]],
- tip:"Some cookers need a few minutes on WARM before they'll let you press COOK again."},
-{id:"tuna-pasta",a:"rice",e:"🍝",n:"One-Pot Tuna Pasta",t:25,c:85,s:1,d:"Easy",
- desc:"Pasta, tuna and garlic all in the rice cooker. No draining needed.",
- i:[["Short pasta (macaroni, penne)","100 g","pasta"],["Tuna in oil","1 can","tuna"],["Garlic, minced","3 cloves","garlic"],["Water","1½ cups",null],["Salt & pepper","to taste",null],["Cheese, grated","to top","cheese"]],
- st:[["Put pasta, water, garlic and a pinch of salt in the pot."],["Press COOK and close the lid.",600],["Stir so the pasta doesn't stick. Add a splash of water if it looks dry.",600],["When the pasta is tender, stir in the tuna with its oil. Press COOK again if it went to WARM.",120],["Season, top with cheese and eat straight from the bowl."]],
- tip:"Swap tuna for sardines in tomato sauce for a red-sauce version."},
-{id:"canton-plus",a:"kettle",e:"🍜",n:"Pancit Canton Glow-Up",t:6,c:45,s:1,d:"Easy",
- desc:"The dorm staple, upgraded. Kettle water + a few tricks = restaurant vibes.",
- i:[["Instant pancit canton","1–2 packs","canton"],["Hot water from kettle","enough to cover",null],["Calamansi","2 pcs","calamansi"],["Hard-boiled egg (optional)","1 pc","egg"],["Chili flakes","pinch",null]],
- st:[["Boil the kettle. Put the noodles in a bowl with a lid (or plate on top)."],["Pour hot water to cover the noodles. Cover and wait.",240],["Drain carefully. Mix in the seasoning, oil and sauces from the pack."],["Squeeze calamansi, add chili and top with a sliced boiled egg."]],
- tip:"Make eggs in bulk with the rice cooker recipe — they're the best canton topping."},
-{id:"noodle-upgrade",a:"kettle",e:"🍥",n:"Cheesy Cup Noodle Upgrade",t:5,c:50,s:1,d:"Easy",
- desc:"A slice of cheese and some corn turn cheap noodles into something creamy.",
- i:[["Cup or packet noodles","1 pc","noodles"],["Hot water from kettle","to the line",null],["Cheese slice","1 pc","cheese"],["Canned corn (optional)","2 tbsp","corn"],["Green onion","1 stalk","greenonion"]],
- st:[["Boil the kettle. Add seasoning and corn to the noodles."],["Pour hot water to the line, cover and wait.",180],["Lay the cheese slice on top, cover again for a minute so it melts.",60],["Stir it all together and top with green onion."]],
- tip:"Pour off a bit of water before adding cheese for a thicker, creamier broth."},
-{id:"kettle-oats",a:"kettle",e:"🥣",n:"5-Minute Banana Oats",t:6,c:35,s:1,d:"Easy",
- desc:"Warm, filling and cheap. Breakfast for every 7 AM class.",
- i:[["Quick-cooking oats","½ cup","oats"],["Hot water from kettle","1 cup",null],["Banana, sliced","1 pc","banana"],["Peanut butter or honey","1 tbsp","peanutbutter"],["Milk (optional)","splash","milk"]],
- st:[["Boil the kettle. Put the oats in a bowl."],["Pour in the hot water, stir, cover with a plate.",240],["Stir in milk, top with banana and peanut butter."]],
- tip:"Use quick oats, not rolled oats — rolled oats need actual simmering."},
-{id:"mug-omelette",a:"micro",e:"🍳",n:"Mug Omelette",t:5,c:40,s:1,d:"Easy",
- desc:"Fluffy eggs in a mug in under 3 minutes. Add whatever's in your stash.",
- i:[["Eggs","2 pcs","egg"],["Milk","2 tbsp","milk"],["Cheese","1 tbsp","cheese"],["Hotdog or ham, diced","1 pc","hotdog"],["Salt & pepper","pinch",null]],
- st:[["Grease a big microwave-safe mug. Beat in the eggs, milk, salt and pepper."],["Stir in cheese and diced hotdog."],["Microwave on high, then stir.",60],["Microwave again until set — check every 15 seconds.",45],["Let it rest a minute (it's hot!) and eat from the mug or over rice."]],
- tip:"Use a big mug — eggs puff up a lot and can overflow."},
-{id:"mug-cake",a:"micro",e:"🧁",n:"Chocolate Mug Cake",t:5,c:30,s:1,d:"Easy",
- desc:"Warm chocolate cake in 90 seconds. The best reward after a long exam.",
- i:[["Flour","4 tbsp","flour"],["Sugar","3 tbsp","sugar"],["Cocoa powder","2 tbsp","cocoa"],["Baking powder","¼ tsp",null],["Milk","3 tbsp","milk"],["Oil","2 tbsp",null],["Pinch of salt","",null]],
- st:[["Mix flour, sugar, cocoa, baking powder and salt in a big mug."],["Add milk and oil. Stir until smooth with no dry bits."],["Microwave on high. Check: the top should look dry and springy.",80],["Let it cool for a minute. Top with condensed milk or a few chocolate pieces."]],
- tip:"Overcooking makes it rubbery — start with 70 seconds in a strong microwave."},
-{id:"microwave-kamote",a:"micro",e:"🍠",n:"Microwave Kamote",t:8,c:25,s:1,d:"Easy",
- desc:"Sweet potato, soft and caramel-y. Healthy-ish snack in minutes.",
- i:[["Kamote (sweet potato)","1 medium","kamote"],["Butter or sugar (optional)","to taste",null]],
- st:[["Wash the kamote well. Poke it all over with a fork."],["Wrap in a damp paper towel and microwave on high.",180],["Flip it over and microwave again until a fork slides in easily.",150],["Rest for a minute, split open, add butter or a sprinkle of sugar."]],
- tip:"Big kamote? Add 1 minute at a time until soft in the middle."},
-{id:"overnight-oats",a:"nocook",e:"🫙",n:"Mango Overnight Oats",t:5,c:45,s:1,d:"Easy",
- desc:"Mix at night, grab and go in the morning. Needs only a fridge.",
- i:[["Rolled or quick oats","½ cup","oats"],["Milk","½ cup","milk"],["Mango or banana, diced","½ cup","mango"],["Honey or condensed milk","1 tbsp",null],["Pinch of salt","",null]],
- st:[["Mix oats, milk, honey and salt in a jar or container."],["Top with fruit and close the lid."],["Chill in the fridge overnight (at least 6 hours), then stir and eat cold."]],
- tip:"Keeps for 2–3 days in the fridge — make a few jars on Sunday."},
-{id:"tuna-sandwich",a:"nocook",e:"🥪",n:"Tuna Salad Sandwich",t:7,c:60,s:2,d:"Easy",
- desc:"Creamy tuna spread for sandwiches or crackers. Lasts a few days.",
- i:[["Tuna in water, drained","1 can","tuna"],["Mayonnaise","2–3 tbsp","mayo"],["Onion, finely minced","2 tbsp","onion"],["Pepper","pinch",null],["Bread","4 slices","bread"],["Cheese slice (optional)","1 pc","cheese"]],
- st:[["Drain the tuna well and flake it with a fork."],["Mix in mayo, onion and pepper."],["Spread on bread, add cheese and close. Cut in half."]],
- tip:"Store leftover spread in a sealed container in the fridge and eat within 2 days."},
-{id:"mango-float",a:"nocook",e:"🥭",n:"Mango Float Cups",t:15,c:90,s:3,d:"Easy",
- desc:"Layered graham, cream and mango — the barkada dessert, cup-sized.",
- i:[["Graham crackers","1 small pack","graham"],["All-purpose cream, chilled","1 small box","cream"],["Condensed milk","3 tbsp","condensed"],["Ripe mango, sliced","1–2 pcs","mango"]],
- st:[["Whisk the cream and condensed milk together until smooth."],["In cups, layer crushed graham, cream, then mango. Repeat."],["Finish with crushed graham on top. Chill to set (at least 2 hours)."]],
- tip:"Banana works too if mangoes aren't in season."}
-];
-const PANTRY = [
- ["rice","🍚 Rice"],["egg","🥚 Eggs"],["chicken","🍗 Chicken"],["garlic","🧄 Garlic"],["onion","🧅 Onion"],["ginger","🫚 Ginger"],
- ["cornedbeef","🥫 Corned beef"],["luncheon","🥓 Luncheon meat"],["tuna","🐟 Tuna"],["sardines","🐟 Sardines"],["hotdog","🌭 Hotdog"],
- ["canton","🍜 Pancit canton"],["noodles","🍥 Cup noodles"],["misua","🍝 Misua"],["pasta","🍝 Pasta"],["oats","🌾 Oats"],
- ["milk","🥛 Milk"],["cheese","🧀 Cheese"],["bread","🍞 Bread"],["mayo","🫙 Mayo"],["banana","🍌 Banana"],["mango","🥭 Mango"],
- ["kamote","🍠 Kamote"],["pancakemix","🥞 Pancake mix"],["glutinous","🍙 Malagkit"],["cocoa","🍫 Cocoa/Tablea"],["sugar","🍬 Sugar"],
- ["flour","🌾 Flour"],["soy","🥢 Soy sauce"],["patis","🧂 Patis"],["cube","🧊 Chicken cube"],["greenonion","🌱 Green onion"],
- ["malunggay","🌿 Malunggay"],["sayote","🥒 Sayote"],["calamansi","🍋 Calamansi"],["corn","🌽 Corn"],["peanutbutter","🥜 Peanut butter"],
- ["graham","🍪 Graham"],["cream","🥛 Cream"],["condensed","🥫 Condensed milk"]
-];
 const TIPS = [
  ["🔌","Plug it in safe","Use the outlet directly — not a cheap extension shared with other appliances."],
  ["👀","Don't walk away","Stay near the cooker while it's on, especially for porridge and soups that can bubble over."],
@@ -316,29 +305,228 @@ const TIPS = [
  ["💧","Keep it dry","Wipe the outside and the heating plate before every cook. Water + electricity = no."],
  ["🧽","Clean right away","Soak the pot while it's warm — stuck rice comes off way easier."],
  ["🧊","Leftovers rule","Cool cooked food fast and refrigerate within 2 hours. Don't leave rice on WARM overnight."],
- ["🪵","Wooden or silicone only","Metal spoons scratch the non-stick pot. Use a rice paddle or wooden spoon."]
+ ["🪵","Wooden or silicone only","Metal spoons scratch the non-stick pot. Use a rice paddle or wooden spoon."],
+ ["⛺","Camping: grill outside","Never grill inside a tent or closed space — charcoal smoke is deadly."],
+ ["🧊","Camping: keep it cold","Pack raw meat in a cooler with ice, away from ready-to-eat food."],
+ ["🪣","Camping: put it out","Keep water nearby and drown the coals completely before you leave or sleep."]
 ];
+const ELEC_RATE = 12; // ₱ per kWh, rough PH household average
+
+/* ================= PRICE DATABASE (approx. PH retail, ₱) =================
+   [key, category, aliases regex, prices per unit, typical cost] */
+const DB = [
+ ["eggplant","veg","eggplant|talong",{pc:20,g:.12},20],
+ ["glutinousflour","carb","glutinous (rice )?flour|galapong",{cup:20,g:.12},20],
+ ["glutinous","carb","glutinous|malagkit|sticky rice",{g:.08,cup:16,kg:80},16],
+ ["cube","season","\\bcube\\b|bouillon|broth|knorr|magic sarap",{pc:8},8],
+ ["peanutbutter","fat","peanut butter",{tbsp:5,g:.4},10],
+ ["condensed","sweet","condensed",{can:55,tbsp:4,ml:.18},28],
+ ["coconut","fat","coconut milk|coconut cream|\\bgata",{pack:28,ml:.14,can:60,cup:34},28],
+ ["greenonion","veg","green onion|spring onion|scallion|dahon ng sibuyas|leeks?",{stalk:3,bundle:15,tbsp:2},3],
+ ["kamote","carb","sweet potato|kamote",{pc:15,g:.08,kg:80},15],
+ ["patis","season","fish sauce|patis",{tbsp:1,ml:.07,tsp:.4},1],
+ ["soy","season","soy sauce|toyo",{tbsp:1,ml:.07,cup:16,tsp:.4},2],
+ ["oyster","season","oyster sauce",{tbsp:2.5,ml:.16},5],
+ ["spaghettisauce","season","spaghetti sauce|pasta sauce|pizza sauce",{pack:45,g:.18,tbsp:3},45],
+ ["tomatosauce","season","tomato sauce|tomato paste",{pack:22,g:.11,tbsp:2,cup:26},22],
+ ["ketchup","season","ketchup",{tbsp:2,cup:30,g:.12},4],
+ ["sinigangmix","season","sinigang|tamarind",{pack:22,pc:22},22],
+ ["bagoong","season","bagoong|shrimp paste",{tbsp:4,g:.2},8],
+ ["cornedbeef","protein","corned beef",{can:38,g:.25},38],
+ ["luncheon","protein","luncheon|spam|meat ?loaf|beef ?loaf",{can:110,g:.32,slice:15},55],
+ ["tuna","protein","tuna",{can:38,g:.25},38],
+ ["sardines","protein","sardine|sardinas",{can:24,pc:24},24],
+ ["hotdog","protein","hot ?dog|sausage|longganisa|vienna",{pc:12,pack:120,g:.3},12],
+ ["chicharon","protein","chicharon|chicharr?on|cracklings",{handful:10,pack:30,g:.4},10],
+ ["shrimp","protein","shrimp|hipon|prawn",{g:.5,kg:500,pc:12,cup:80},90],
+ ["squid","protein","squid|pusit",{g:.35,kg:350,pc:60},90],
+ ["fish","protein","\\bfish\\b|tilapia|bangus|galunggong|tanigue|tulingan|mackerel|salmon",{g:.18,kg:180,pc:60},60],
+ ["tofu","protein","tofu|tokwa|taho",{pc:15,pack:35,g:.1,block:15},20],
+ ["chicken","protein","chicken|manok",{g:.22,kg:220,pc:45},45],
+ ["pork","protein","pork|baboy|liempo|kasim|giniling|ground meat",{g:.36,kg:360,pc:60},70],
+ ["beef","protein","beef|baka",{g:.48,kg:480},90],
+ ["egg","protein","\\beggs?\\b|itlog|yolks?",{pc:9,dozen:105,tray:260},9],
+ ["monggo","protein","monggo|mung ?beans?",{cup:35,g:.18,kg:180},35],
+ ["chickpeas","protein","chickpea|garbanzo",{can:55,cup:40},28],
+ ["bihon","carb","bihon|rice noodle|rice vermicelli",{g:.16,pack:40,cup:20},40],
+ ["sotanghon","carb","sotanghon|glass noodle|vermicelli",{bundle:12,g:.2,pack:25},12],
+ ["misua","carb","misua|miswa",{bundle:12,pack:25},12],
+ ["canton","carb","canton",{pack:16,pc:16},16],
+ ["noodles","carb","noodle|mami|ramen|lomi|cup noodle",{pack:10,pc:10,cup:28},10],
+ ["pasta","carb","pasta|macaroni|spaghetti|penne|fusilli",{g:.15,cup:16,pack:60},20],
+ ["oats","carb","\\boats?\\b|oatmeal",{cup:20,g:.2,tbsp:1.3},10],
+ ["bread","carb","bread|tinapay|pandesal|loaf|bun|breadcrumbs|crackers|skyflakes",{slice:4,pc:4,pack:70,cup:15},8],
+ ["pancakemix","carb","pancake",{cup:35,g:.25,pack:60},50],
+ ["flour","carb","\\bflour|harina|cornstarch",{cup:8,tbsp:.5,g:.06,kg:60},5],
+ ["potato","carb","potato|patatas",{pc:15,g:.12,kg:120},15],
+ ["rice","carb","\\brice\\b|bigas|kanin",{g:.05,cup:10,kg:50},10],
+ ["sugar","sweet","sugar|asukal|honey|syrup|muscovado",{tbsp:1,tsp:.4,cup:16,g:.08,kg:80},2],
+ ["cocoa","sweet","cocoa|tablea|chocolate|choco",{tbsp:5,pc:8,g:.5},10],
+ ["cheese","dairy","cheese|keso",{slice:8,tbsp:4,cup:50,g:.36,pc:8},10],
+ ["cream","dairy","cream",{box:65,pack:65,ml:.26,cup:62,tbsp:4},65],
+ ["butter","fat","butter|margarine|annatto",{tbsp:6,g:.5,stick:30},6],
+ ["milk","dairy","milk|gatas|yogurt",{ml:.11,cup:26,tbsp:1.6,can:40,pack:30},10],
+ ["mayo","fat","mayo",{tbsp:4,ml:.25,cup:60},4],
+ ["graham","sweet","graham",{pack:50,pc:5,cup:30},50],
+ ["fruitcocktail","fruit","fruit cocktail|nata de coco|kaong",{can:90,cup:45},90],
+ ["marshmallow","sweet","marshmallow",{pack:45,cup:25},45],
+ ["mango","fruit","mango|mangga",{pc:40,cup:40,g:.15},40],
+ ["banana","fruit","banana|saging|saba",{pc:8,g:.06,kg:60},8],
+ ["calamansi","fruit","calamansi|kalamansi|lemon|lime",{pc:2,tbsp:2},2],
+ ["garlic","aromatic","garlic|bawang",{clove:1.5,head:15,g:.2,tbsp:3,tsp:1},3],
+ ["ginger","aromatic","ginger|luya",{thumb:5,g:.15,tbsp:3},5],
+ ["onion","aromatic","onion|sibuyas|shallot",{pc:12,g:.16,tbsp:2,cup:18},12],
+ ["tomato","veg","tomato|kamatis",{pc:12,g:.15,kg:150,cup:25},12],
+ ["malunggay","veg","malunggay|moringa",{handful:5,bundle:10,cup:5},5],
+ ["sayote","veg","sayote|chayote",{pc:20,g:.08},20],
+ ["kangkong","veg","kangkong|water spinach",{bundle:20},20],
+ ["pechay","veg","pechay|bok ?choy|spinach|mustasa",{bundle:25},25],
+ ["ampalaya","veg","ampalaya|bitter (gourd|melon)",{pc:30,g:.15},30],
+ ["kalabasa","veg","kalabasa|squash|pumpkin",{g:.06,pc:40,cup:12},20],
+ ["sitaw","veg","sitaw|string beans?|green beans?|baguio beans",{bundle:20,handful:10,cup:12},20],
+ ["patola","veg","patola|sponge gourd|luffa",{pc:25},25],
+ ["radish","veg","radish|labanos",{pc:20,g:.08},15],
+ ["cabbage","veg","cabbage|repolyo|lettuce",{head:60,g:.1,cup:10,pc:60},15],
+ ["carrot","veg","carrot",{pc:15,g:.15,cup:18},15],
+ ["bellpepper","veg","bell pepper|capsicum",{pc:25,g:.25},25],
+ ["cucumber","veg","cucumber|pipino",{pc:20},20],
+ ["corn","veg","\\bcorn\\b|mais",{pc:25,can:45,cup:30,tbsp:3},25],
+ ["mushroom","veg","mushroom",{can:35,g:.3,cup:30},35],
+ ["vinegar","season","vinegar|suka",{tbsp:.7,cup:12,ml:.05},2],
+ ["oil","staple","\\boil\\b|mantika",{tbsp:2,tsp:.7,cup:30,ml:.13},2],
+ ["wrapper","carb","wrapper|lumpia",{pc:1.5,pack:35},30],
+ ["foil","other","foil",{sheet:3,pc:3},3],
+ ["charcoal","other","charcoal|uling",{kg:40,pack:50},40],
+ ["raisins","fruit","raisin|pasas",{tbsp:3,pack:35,cup:45},6],
+ ["chili","season","chil(i|e)|sili|labuyo|siling",{pc:2,tsp:1,tbsp:3},2],
+ ["sago","sweet","sago|tapioca|pearls",{cup:25,tbsp:2,jar:60},15],
+ ["ube","sweet","ube|halaya|leche flan|langka|jackfruit",{tbsp:6,jar:120,slice:15,cup:80},20],
+ ["skewer","other","skewer|toothpick|bbq stick",{pc:.5,pack:25},10],
+ ["fruit","fruit","apple|orange|grapes?|watermelon|papaya|melon|dragon ?fruit|avocado|pineapple|strawberr|guava|bayabas",{pc:30,cup:30,g:.12},30],
+ ["salt","staple","\\bsalt\\b|asin|pepper|paminta|peppercorn|bay lea|laurel|curry powder|vanilla|baking (powder|soda)|sesame oil|chili flakes|seasoning",{tsp:.5,tbsp:1.5,pinch:.3},1],
+ ["water","staple","\\bwater\\b|tubig|\\bice\\b",{},0]
+].map(([k,cat,re,p,def])=>({k,cat,re:new RegExp(re,"i"),p,def}));
+const DBK = Object.fromEntries(DB.map(d=>[d.k,d]));
+const STAPLE = new Set(["oil","salt","water"]);
+
+function dbFind(name){ const n=(name||"").toLowerCase(); return DB.find(d=>d.re.test(n))||null }
+const FR={"½":.5,"¼":.25,"¾":.75,"⅓":.333,"⅔":.667,"⅛":.125};
+const UNIT={g:"g",gram:"g",grams:"g",gr:"g",kg:"kg",kilo:"kg",kilos:"kg",ml:"ml",l:"l",liter:"l",litre:"l",cup:"cup",cups:"cup",tbsp:"tbsp",tbs:"tbsp",tablespoon:"tbsp",tablespoons:"tbsp",tsp:"tsp",teaspoon:"tsp",teaspoons:"tsp",
+ pc:"pc",pcs:"pc",piece:"pc",pieces:"pc",whole:"pc",medium:"pc",large:"pc",small:"pc",can:"can",cans:"can",tin:"can",pack:"pack",packs:"pack",packet:"pack",sachet:"pack",pouch:"pack",box:"box",
+ clove:"clove",cloves:"clove",bundle:"bundle",bundles:"bundle",bunch:"bundle",tali:"bundle",slice:"slice",slices:"slice",stalk:"stalk",stalks:"stalk",thumb:"thumb",handful:"handful",head:"head",heads:"head",
+ stick:"stick",sticks:"stick",sheet:"sheet",sheets:"sheet",dozen:"dozen",tray:"tray",block:"block",pinch:"pinch",dash:"pinch"};
+function parseQty(q){
+  let s=(q||"").toLowerCase().trim(); for(const f in FR) s=s.replace(new RegExp("(\\d)?\\s*"+f),(m,d)=>d?(+d+FR[f])+"":FR[f]+"");
+  const m=s.match(/^(\d+(?:\.\d+)?)(?:\s+(\d+)\/(\d+)|\/(\d+))?(?:\s*(?:[–-]|to)\s*(\d+(?:\.\d+)?))?\s*([a-z]+)?/);
+  if(!m){ const u=s.match(/[a-z]+/); return {n:null,u:u?UNIT[u[0]]||null:null,raw:s} }
+  let n=+m[1]; if(m[2]) n+= +m[2]/ +m[3]; if(m[4]) n= +m[1]/ +m[4]; if(m[5]) n=(n+ +m[5])/2;
+  return {n,u:m[6]?(UNIT[m[6]]||null):null,raw:s};
+}
+function estCost(name,qty){
+  const d=dbFind(name); if(!d) return {cost:null,d:null};
+  if(d.k==="water") return {cost:0,d};
+  const q=parseQty(qty), p=d.p;
+  if(q.n==null){ if(/taste|pinch|dash|few|serve|top|needed/.test(q.raw)) return {cost:STAPLE.has(d.k)||d.cat==="season"?.5:d.def*.3,d}; return {cost:d.def,d} }
+  let n=q.n,u=q.u;
+  if(u==="kg"&&!p.kg&&p.g){n*=1000;u="g"} if(u==="l"&&!p.l&&p.ml){n*=1000;u="ml"}
+  if(u==="box"&&!p.box&&p.pack) u="pack";
+  if(u&&p[u]!=null) return {cost:n*p[u],d};
+  const vol={cup:240,tbsp:15,tsp:5};
+  if(u in vol){ if(p.ml) return {cost:n*vol[u]*p.ml,d}; if(p.g) return {cost:n*{cup:150,tbsp:12,tsp:4}[u]*p.g,d} }
+  if(u==="g"&&p.ml) return {cost:n*p.ml,d}; if(u==="ml"&&p.g) return {cost:n*p.g,d};
+  if(!u&&p.pc) return {cost:n*p.pc,d};
+  return {cost:d.def*(u?1:Math.max(1,n)),d};
+}
+const peso=v=>"₱"+(v>=100?Math.round(v):Math.round(v*10)/10).toLocaleString();
+
+/* ================= APPRAISAL ================= */
+const BAN=[
+ [/\b(deep[- ]?)?fr(y|ies|ied|ying)\b/i,"Frying","Use the rice cooker on COOK with a little oil, or steam it instead."],
+ [/\b(frying )?pans?\b|\bskillet\b|\bwok\b|\bkawali\b/i,"Pan or wok","Cook it in the rice cooker pot on COOK mode."],
+ [/\bstove(top)?\b|\bburner\b|\bgas range\b|\bopen flame\b|\bflames?\b/i,"Stove / open flame","Swap to rice cooker COOK mode or the microwave."],
+ [/\boven\b|\bbroil/i,"Oven","Microwave it in a mug, or 'bake' in the rice cooker by pressing COOK a few times."],
+ [/\bgrill|\bihaw|\bcharcoal|\buling\b|\bbarbecue/i,"Grilling","Not for dorm rooms — switch this recipe to Camp grill, or cook it in the rice cooker."],
+ [/\binduction\b|\bhot ?plate\b/i,"Induction / hot plate","Most dorms ban these — use a rice cooker."]
+];
+const CAMP_BAN=[[/\bmicrowave|\boven\b|\binduction\b|\bblender\b/i,"Needs electricity","Campsites usually don't have outlets — swap this step for the grill or a foil pack."]];
+const RAW=new Set(["chicken","pork","beef","fish","shrimp","squid"]);
+
+function appraise(r){
+  const lines=r.i.map(x=>{
+    const e=estCost(x[0],x[1]), own=x[3]!=null&&x[3]!=="" ? +x[3] : null;
+    const d=e.d; const cost= own!=null? own : e.cost;
+    return {name:x[0],qty:x[1],k:d?d.k:null,cat:d?d.cat:null,cost,src:own!=null?"yours":(e.cost==null?"unknown":"est")};
+  });
+  const ingTotal=lines.reduce((a,l)=>a+(l.cost||0),0);
+  const unknown=lines.filter(l=>l.cost==null);
+  const text=r.st.map(s=>s[0]).join(" ");
+  // time
+  const prepWords=r.i.filter(x=>/minc|chop|slic|dic|julien|grat|peel|cube|crush|cut|shred|strip/i.test(x[0]+" "+x[1])).length;
+  const prep=Math.round(3+prepWords*2);
+  let cookSec=r.st.reduce((a,s)=>a+(+s[1]||0),0), timeGuess=false;
+  if(!cookSec){ const m=text.match(/(\d+)\s*(min|minute)/gi); if(m) cookSec=m.reduce((a,x)=>a+parseInt(x)*60,0);
+    else {cookSec={rice:1500,kettle:300,micro:240,nocook:0,grill:1200}[r.a]*1; timeGuess=r.a!=="nocook"} }
+  const cook=Math.round(cookSec/60), total=prep+cook;
+  // energy
+  const A=APPL[r.a]; let energy=0, energyNote="";
+  if(r.a==="kettle"){energy=A.w*(4/60)*ELEC_RATE*Math.max(1,r.st.filter(s=>/kettle|hot water/i.test(s[0])).length);energyNote="Electricity, boiling the kettle"}
+  else if(A.w){energy=A.w*(cook/60)*ELEC_RATE;energyNote=`Electricity, ~${cook} min of ${A.name.toLowerCase()}`}
+  if(r.a==="grill"&&!lines.some(l=>l.k==="charcoal")){energy=40;energyNote="Charcoal, about 1 kg (not in your list)"}
+  const total$=ingTotal+energy, per=total$/Math.max(1,r.s);
+  // difficulty
+  let pts=0; if(r.st.length>6)pts++; if(r.st.length>9)pts++; if(r.st.filter(s=>s[1]).length>3)pts++; if(r.i.length>10)pts++;
+  pts+=Math.min(2,(text.match(/sauté|saute|marinat|knead|fold|whisk|caramel|roll|wrap|pleat|baste|stuff/gi)||[]).length>2?2:((text.match(/sauté|saute|marinat|knead|fold|whisk|caramel|roll|wrap|pleat|baste|stuff/gi)||[]).length?1:0));
+  const diff=pts<=1?"Easy":pts<=3?"Medium":"Hard";
+  // safety
+  const issues=[], notes=[], camp=r.a==="grill";
+  (camp?CAMP_BAN:BAN).forEach(([re,w,fix])=>{ if(re.test(text)) issues.push({w,fix}) });
+  const raws=[...new Set(lines.filter(l=>RAW.has(l.k)).map(l=>l.k))];
+  if(raws.length&&(r.a==="kettle"||r.a==="nocook")) issues.push({w:"Raw "+raws.join(" & ")+" won't cook through",fix:"Kettle water and no-cook can't safely cook raw meat or seafood. Switch to rice cooker or microwave."});
+  if(raws.length&&r.a==="micro") notes.push(["🔄","Microwaves heat unevenly — cover, flip or stir halfway, and cook until steaming hot with no pink."]);
+  if(raws.length&&camp) notes.push(["🧊","Keep raw "+raws.join(" & ")+" in the cooler until grilling, and use a separate board and tongs."]);
+  if(raws.includes("chicken")||raws.includes("pork")) notes.push(["🌡️","Cook "+raws.filter(k=>k==="chicken"||k==="pork").join(" & ")+" until the juices run clear and there's no pink inside."]);
+  if(r.a==="rice"&&/\b([3-9]|\d{2,})\s*cups?\b/i.test(r.i.filter(x=>/water|broth|milk/i.test(x[0])).map(x=>x[1]).join(" "))) notes.push(["🫧","Lots of liquid — keep the pot under half full so it doesn't boil over."]);
+  if(r.a==="rice"&&/oil|sauté|saute/i.test(text)) notes.push(["🍚","Sautéing only works on COOK. If it flips to WARM, wait a minute and press COOK again."]);
+  if(camp) notes.push(["⛺","Grill in the open, never inside a tent. Drown the coals before you leave."]);
+  // balance
+  const has=c=>lines.some(l=>l.cat===c);
+  const bal={protein:has("protein"),carb:has("carb")||r.a==="rice"&&/rice/i.test(r.n),veg:has("veg")||has("fruit")};
+  // score
+  const budget=per<=40?35:per<=70?28:per<=120?18:8;
+  const safety=Math.max(0,30-issues.length*12);
+  const balance=(bal.protein?8:0)+(bal.carb?6:0)+(bal.veg?6:0);
+  const simple={Easy:15,Medium:10,Hard:5}[diff];
+  const score=budget+safety+balance+simple;
+  const verdict= issues.length&&!camp ? ["Not dorm-safe yet","🚫"] : score>=85?["Dorm legend","🏆"]:score>=70?["Solid pick","👌"]:score>=55?["Pwede na","🙂"]:["Needs tweaks","🛠️"];
+  const blabel=per<=40?"Super tipid":per<=70?"Student budget":per<=120?"Fair":"Treat day";
+  return {lines,ingTotal,unknown,energy,energyNote,total$,per,prep,cook,total,timeGuess,diff,issues,notes,camp,bal,score,verdict,blabel,parts:{budget,safety,balance,simple}};
+}
 
 /* ================= STATE ================= */
 const store = {
   get(k,d){try{const v=localStorage.getItem("rs_"+k);return v?JSON.parse(v):d}catch(e){return d}},
   set(k,v){try{localStorage.setItem("rs_"+k,JSON.stringify(v))}catch(e){}}
 };
+R.forEach(r=>{try{r.c=Math.round(appraise(r).total$)}catch(e){}});
 let saved = new Set(store.get("saved",[]));
 let stash = new Set(store.get("stash",[]));
+let custom = store.get("custom",[]);      // [{name,key}]
+let mine = store.get("mine",[]);          // user recipes
 let cooked = store.get("cooked",0);
 let filter = "all", query = "";
-let checks = {};
+let checks = {}, draft = null, delArm = false;
 let prevDepth = 0, lastView = null;
 
 const $ = s => document.querySelector(s);
 const app = $("#app"), nav = $("#nav");
-const byId = id => R.find(r=>r.id===id);
-const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmtT = m => m>=60? `${Math.floor(m/60)}h ${m%60? m%60+"m":""}` : `${m} min`;
+const all = () => mine.concat(R);
+const byId = id => all().find(r=>r.id===id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtT = m => m>=60? `${Math.floor(m/60)}h${m%60? " "+m%60+"m":""}` : `${m} min`;
 const native = window.Android || null;
+const norm = s => (s||"").toLowerCase().replace(/\(.*?\)/g,"").split(",")[0].replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim();
 
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1800)}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2000)}
 function buzz(p){try{if(native) native.vibrate(Array.isArray(p)?p.join(","):String(p)); else if(navigator.vibrate) navigator.vibrate(p)}catch(e){}}
 function awake(on){try{native&&native.keepAwake(!!on)}catch(e){}}
 
@@ -346,142 +534,279 @@ const IC = {
   heart:(on)=>`<svg viewBox="0 0 24 24" fill="${on?"#FF6B4A":"none"}" stroke="${on?"#FF6B4A":"#B5ADA2"}" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`,
   back:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
   close:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+  edit:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`,
   check:`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
   search:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B5ADA2" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>`
 };
 
 function card(r,i,extra=""){
   const A=APPL[r.a];
-  return `<div class="card press" style="--i:${i}" data-open="${r.id}">
-    <div class="thumb" style="background:${A.soft}">${r.e}</div>
+  return `<div class="card press" style="--i:${Math.min(i,12)}" data-open="${esc(r.id)}">
+    <div class="thumb" style="background:${A.soft}">${esc(r.e)}</div>
     <div class="info">
-      <span class="tag" style="color:${A.color}">${A.name}</span>
+      <span class="tag" style="color:${A.color}">${r.own?"★ Mine · ":""}${A.name}</span>
       <h4>${esc(r.n)}</h4>
-      <div class="meta"><span>⏱ ${fmtT(r.t)}</span><span>₱${r.c}</span><span>${r.d}</span></div>${extra}
+      <div class="meta"><span>⏱ ${fmtT(r.t)}</span><span>₱${Math.round(r.c)}</span><span>${r.d}</span></div>${extra}
     </div>
-    <button class="heart ${saved.has(r.id)?"on":""}" data-heart="${r.id}" aria-label="Save">${IC.heart(saved.has(r.id))}</button>
+    <button class="heart ${saved.has(r.id)?"on":""}" data-heart="${esc(r.id)}" aria-label="Save">${IC.heart(saved.has(r.id))}</button>
   </div>`;
 }
 
-/* ================= VIEWS ================= */
+/* ================= HOME ================= */
 function greet(){const h=new Date().getHours();return h<5?"Late-night cravings":h<11?"Good morning, chef":h<17?"Good afternoon, chef":"Good evening, chef"}
 function heroFor(){
-  const h=new Date().getHours();
-  const pick = h<10? "kettle-oats" : h<15? "chicken-rice" : h<20? "arroz-caldo" : "mug-cake";
-  return byId(pick);
+  const h=new Date().getHours(), d=new Date().getDate();
+  const pools = h<10? ["kettle-oats","lugaw-egg","microwave-sinangag","tablea-choco"] : h<15? ["chicken-rice","chicken-adobo","pork-giniling","sinigang-hipon"] : h<20? ["arroz-caldo","sinigang-baboy","chicken-curry","pancit-bihon"] : ["mug-cake","puto-cheese","salabat","minatamis-saging"];
+  return byId(pools[d%pools.length])||R[0];
 }
 function vHome(){
-  const pick=heroFor();
-  const tip=TIPS[new Date().getDate()%TIPS.length];
+  const pick=heroFor(), tip=TIPS[new Date().getDate()%TIPS.length];
+  const chips=[["all","All","✨"]].concat(mine.length?[["mine","Mine","★"]]:[]).concat(Object.entries(APPL).map(([k,v])=>[k,v.name,`<span class="dot" style="background:${v.color}"></span>`]));
   return `
+  <div id="upd"></div>
   <div class="top">
     <div><div class="hello">${greet()}</div><h1>No flame?<br><em>No problem.</em></h1></div>
     <div class="stat"><b>${cooked}</b><span>Cooked</span></div>
   </div>
   <div class="hero press" data-open="${pick.id}">
-    <div class="txt">
-      <small>Today's pick</small>
-      <h2>${esc(pick.n)}</h2>
-      <p>${fmtT(pick.t)} · ₱${pick.c} · ${APPL[pick.a].name}</p>
-      <span class="go">Let's cook →</span>
-    </div>
+    <div class="txt"><small>Today's pick</small><h2>${esc(pick.n)}</h2><p>${fmtT(pick.t)} · ₱${pick.c} · ${APPL[pick.a].name}</p><span class="go">Let's cook →</span></div>
     <svg viewBox="0 0 120 120" aria-hidden="true">
       <g class="steam"><path d="M48 30c-6-8 6-12 0-20"/><path d="M60 28c-6-8 6-12 0-20"/><path d="M72 30c-6-8 6-12 0-20"/></g>
       <g class="cooker">
-        <ellipse cx="60" cy="44" rx="34" ry="9" fill="#FF8A6E"/>
-        <rect x="52" y="34" width="16" height="6" rx="3" fill="#FFD3C7"/>
-        <path d="M24 46h72v34a18 18 0 0 1-18 18H42a18 18 0 0 1-18-18z" fill="#FF6B4A"/>
-        <rect x="24" y="46" width="72" height="6" fill="#E85A3B"/>
-        <rect x="46" y="66" width="28" height="14" rx="7" fill="#fff" opacity=".95"/>
-        <circle class="blink" cx="54" cy="73" r="3" fill="#22A06B"/>
+        <ellipse cx="60" cy="44" rx="34" ry="9" fill="#FF8A6E"/><rect x="52" y="34" width="16" height="6" rx="3" fill="#FFD3C7"/>
+        <path d="M24 46h72v34a18 18 0 0 1-18 18H42a18 18 0 0 1-18-18z" fill="#FF6B4A"/><rect x="24" y="46" width="72" height="6" fill="#E85A3B"/>
+        <rect x="46" y="66" width="28" height="14" rx="7" fill="#fff" opacity=".95"/><circle class="blink" cx="54" cy="73" r="3" fill="#22A06B"/>
         <rect x="60" y="71" width="10" height="4" rx="2" fill="#E8E2DA"/>
         <rect x="34" y="98" width="10" height="6" rx="2" fill="#E85A3B"/><rect x="76" y="98" width="10" height="6" rx="2" fill="#E85A3B"/>
       </g>
     </svg>
   </div>
-  <div class="search">${IC.search}<input id="q" placeholder="Search recipes or ingredients" value="${esc(query)}" autocomplete="off"></div>
-  <div class="chips" id="chips">
-    ${[["all","All",""]].concat(Object.entries(APPL).map(([k,v])=>[k,v.name,v.color])).map(([k,n,c])=>
-      `<button class="chip press ${filter===k?"on":""}" data-f="${k}">${c?`<span class="dot" style="background:${c}"></span>`:"✨"} ${n}</button>`).join("")}
-  </div>
+  <div class="search">${IC.search}<input id="q" placeholder="Search ${all().length} recipes or ingredients" value="${esc(query)}" autocomplete="off"></div>
+  <div class="chips" id="chips">${chips.map(([k,n,d])=>`<button class="chip press ${filter===k?"on":""}" data-f="${k}">${d} ${n}</button>`).join("")}</div>
   <div id="results"></div>
-  <div class="tip"><div class="ic">${tip[0]}</div><div><b>Dorm tip · ${tip[1]}</b><p>${tip[2]}</p></div></div>`;
+  <div class="tip"><div class="ic">${tip[0]}</div><div><b>Tip · ${tip[1]}</b><p>${tip[2]}</p></div></div>`;
 }
 function renderResults(){
   const q=query.trim().toLowerCase();
-  const list=R.filter(r=>(filter==="all"||r.a===filter)&&(!q||r.n.toLowerCase().includes(q)||r.i.some(x=>x[0].toLowerCase().includes(q))));
-  const label = filter==="all"?"All recipes":APPL[filter].name;
-  $("#results").innerHTML = `<div class="sec"><h3>${label}</h3><span>${list.length} recipe${list.length===1?"":"s"}</span></div>`+
+  const list=all().filter(r=>(filter==="all"||(filter==="mine"?r.own:r.a===filter))&&(!q||r.n.toLowerCase().includes(q)||r.i.some(x=>x[0].toLowerCase().includes(q))));
+  const label = filter==="all"?"All recipes":filter==="mine"?"My recipes":APPL[filter].name;
+  const sub = filter==="grill"?`<p class="sub" style="margin:-4px 0 12px">For camping trips — cook outdoors only.</p>`:"";
+  $("#results").innerHTML = `<div class="sec"><h3>${label}</h3><span>${list.length} recipe${list.length===1?"":"s"}</span></div>${sub}`+
     (list.length? `<div class="list">${list.map((r,i)=>card(r,i)).join("")}</div>` :
-     `<div class="empty"><span class="big">🍙</span>Nothing found for “${esc(query)}”.<br>Try “egg” or “rice”.</div>`);
+     `<div class="empty"><span class="big">🍙</span>Nothing found for “${esc(query)}”.<br>Try “adobo”, “egg” or “rice”.</div>`);
 }
 
+/* ================= RECIPE ================= */
 function vRecipe(r){
   const A=APPL[r.a]; const ck=checks[r.id]||(checks[r.id]=new Set());
   return `
   <div class="bar">
     <button class="icon-btn press" data-back>${IC.back}</button>
-    <button class="icon-btn heart press ${saved.has(r.id)?"on":""}" data-heart="${r.id}">${IC.heart(saved.has(r.id))}</button>
+    <div style="display:flex;gap:8px">${r.own?`<button class="icon-btn press" data-edit="${esc(r.id)}">${IC.edit}</button>`:""}
+    <button class="icon-btn heart press ${saved.has(r.id)?"on":""}" data-heart="${esc(r.id)}">${IC.heart(saved.has(r.id))}</button></div>
   </div>
-  <div class="rhero" style="background:${A.soft}"><i class="ring"></i><i class="ring" style="animation-delay:1.8s"></i><div class="emo">${r.e}</div></div>
-  <span class="tag" style="color:${A.color};margin-top:18px;display:block">${A.emoji} ${A.name}</span>
+  <div class="rhero" style="background:${A.soft}"><i class="ring"></i><i class="ring" style="animation-delay:1.8s"></i><div class="emo">${esc(r.e)}</div></div>
+  <span class="tag" style="color:${A.color};margin-top:18px;display:block">${A.emoji} ${A.name}${r.own?" · ★ My recipe":""}</span>
   <div class="rtitle" style="margin-top:4px">${esc(r.n)}</div>
-  <p class="rdesc">${esc(r.desc)}</p>
+  ${r.desc?`<p class="rdesc">${esc(r.desc)}</p>`:""}
   <div class="facts">
     <div class="fact"><b>${fmtT(r.t)}</b><span>Time</span></div>
-    <div class="fact"><b>₱${r.c}</b><span>Approx</span></div>
+    <div class="fact"><b>₱${Math.round(r.c)}</b><span>Approx</span></div>
     <div class="fact"><b>${r.s}</b><span>Serving${r.s>1?"s":""}</span></div>
     <div class="fact"><b>${r.d}</b><span>Level</span></div>
   </div>
+  <button class="chipbtn press" data-appraise="${esc(r.id)}">📊 See full appraisal</button>
+  ${r.a==="grill"?`<div class="note" style="background:#FDEBDD;color:#7C2D12">⛺ Camping recipe — grill outdoors only, never inside a tent or room.</div>`:""}
   <div class="block"><h3>Ingredients <small id="ingc">${ck.size}/${r.i.length} ready</small></h3>
     ${r.i.map((x,k)=>`<button class="ing ${ck.has(k)?"on":""}" data-ing="${k}"><span class="box">${IC.check}</span><span class="nm">${esc(x[0])}</span><span class="q">${esc(x[1])}</span></button>`).join("")}
   </div>
   <div class="block"><h3>Steps <small>${r.st.length} steps</small></h3>
     ${r.st.map((s,k)=>`<div class="step"><div class="n">${k+1}</div><p>${esc(s[0])}${s[1]?`<br><span class="t">⏱ ${fmtSec(s[1])} timer</span>`:""}</p></div>`).join("")}
   </div>
-  <div class="note">💡 ${esc(r.tip)}</div>
-  <button class="cta press" data-cook="${r.id}">Start cooking <span>→</span></button>`;
+  ${r.tip?`<div class="note">💡 ${esc(r.tip)}</div>`:""}
+  <button class="cta press" data-cook="${esc(r.id)}">Start cooking <span>→</span></button>`;
 }
 
-function vSaved(){
-  const list=R.filter(r=>saved.has(r.id));
-  return `<div class="top"><div><div class="hello">Your collection</div><h1>Saved<br><em>recipes</em></h1></div></div>
-  ${list.length?`<div class="list" style="margin-top:22px">${list.map((r,i)=>card(r,i)).join("")}</div>`:
-  `<div class="empty"><span class="big">💛</span>Nothing saved yet.<br>Tap the heart on any recipe to keep it here.</div>`}`;
+/* ================= APPRAISAL VIEW ================= */
+function vAppraise(r){
+  const a=appraise(r), C=2*Math.PI*48;
+  const col=a.score>=85?"#22A06B":a.score>=70?"#FF6B4A":a.score>=55?"#F59E0B":"#DC2626";
+  const lines=a.lines.filter(l=>l.cost!=null&&l.cost>0).sort((x,y)=>y.cost-x.cost);
+  const max=Math.max(1,...lines.map(l=>l.cost));
+  const safeTitle=a.camp?"Camp safety check":"Dorm safety check";
+  return `
+  <div class="bar"><button class="icon-btn press" data-back>${IC.back}</button><div style="font-weight:800">Appraisal</div><div style="width:44px"></div></div>
+  <div class="score">
+    <div class="ringw"><svg viewBox="0 0 116 116"><circle class="bg" cx="58" cy="58" r="48"/><circle class="fg" id="sfg" cx="58" cy="58" r="48" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C*(1-a.score/100)}"/></svg>
+      <div class="num"><b id="snum" data-to="${a.score}">0</b><span>/ 100</span></div></div>
+    <div><small>${esc(r.e)} ${esc(r.n)}</small><h2>${a.verdict[1]} ${a.verdict[0]}</h2><p>${a.blabel} · ${a.diff} · ${fmtT(a.total)}</p></div>
+  </div>
+  <div class="minis">
+    <div class="mini" style="animation-delay:.05s"><span>Per serving</span><b>${peso(a.per)}</b></div>
+    <div class="mini" style="animation-delay:.1s"><span>Total cost</span><b>${peso(a.total$)}</b></div>
+    <div class="mini" style="animation-delay:.15s"><span>Total time</span><b>${fmtT(a.total)}${a.timeGuess?"*":""}</b></div>
+    <div class="mini" style="animation-delay:.2s"><span>Difficulty</span><b>${a.diff}</b></div>
+  </div>
+  <div class="acard" style="--i:1"><h3>Cost breakdown <span>${peso(a.total$)}</span></h3>
+    ${lines.map(l=>`<div class="brow"><div class="nm">${esc(l.name)} <span style="color:var(--muted);font-weight:500">· ${esc(l.qty)}</span></div><div class="v">${peso(l.cost)}<small>${l.src==="yours"?"yours":"est"}</small></div><div class="track"><i data-w="${Math.max(4,l.cost/max*100)}"></i></div></div>`).join("")}
+    ${a.energy?`<div class="kv"><span>⚡ ${esc(a.energyNote)}</span><b>${peso(a.energy)}</b></div>`:""}
+    ${a.unknown.length?`<div class="issue"><div class="ic">❓</div><div>Couldn't price: ${esc(a.unknown.map(u=>u.name).join(", "))}<p>${r.own?"Tap Edit and type a price so the total is complete.":"Not included in the total."}</p></div></div>`:""}
+    <p class="sub" style="font-size:12px;margin-top:8px">Estimates based on typical PH grocery and market prices. Your area may differ${r.own?" — type your own prices in the editor":""}.</p>
+  </div>
+  <div class="acard" style="--i:2"><h3>Time <span>${fmtT(a.total)}</span></h3>
+    <div class="kv"><span>🔪 Prep (washing, chopping)</span><b>~${a.prep} min</b></div>
+    <div class="kv"><span>${APPL[r.a].emoji} Cooking & waiting</span><b>${a.cook} min</b></div>
+    ${a.timeGuess?`<p class="sub" style="font-size:12px">*No step times given, so cooking time is a typical guess. Add minutes to your steps for accuracy.</p>`:""}
+  </div>
+  <div class="acard" style="--i:3"><h3>${safeTitle} <span>${a.issues.length?"⚠️":"✅"}</span></h3>
+    ${a.issues.length?a.issues.map(x=>`<div class="issue"><div class="ic">🚫</div><div><b>${esc(x.w)}</b><p>${esc(x.fix)}</p></div></div>`).join(""):`<div class="issue"><div class="ic">✅</div><div><b>${a.camp?"Good to go outdoors":"No flames, no banned gear"}</b><p>${a.camp?"Nothing here needs electricity.":`Works with a ${APPL[r.a].name.toLowerCase()}${r.a==="nocook"?" — no appliance needed":""}.`}</p></div></div>`}
+    ${a.notes.map(n=>`<div class="issue"><div class="ic">${n[0]}</div><div><p style="color:var(--ink);margin:0">${esc(n[1])}</p></div></div>`).join("")}
+  </div>
+  <div class="acard" style="--i:4"><h3>Meal balance <span>${[a.bal.protein,a.bal.carb,a.bal.veg].filter(Boolean).length}/3</span></h3>
+    <div class="pills"><span class="pill ${a.bal.protein?"ok":""}">${a.bal.protein?"✓":"✗"} Protein</span><span class="pill ${a.bal.carb?"ok":""}">${a.bal.carb?"✓":"✗"} Carbs</span><span class="pill ${a.bal.veg?"ok":""}">${a.bal.veg?"✓":"✗"} Veg / fruit</span></div>
+    ${!a.bal.protein?`<p class="sub" style="font-size:13px">Add an egg (~₱9), canned tuna or sardines for protein.</p>`:""}
+    ${!a.bal.veg?`<p class="sub" style="font-size:13px">Toss in malunggay, pechay or a tomato for some veg.</p>`:""}
+    ${!a.bal.carb?`<p class="sub" style="font-size:13px">Serve with rice or bread to make it a full meal.</p>`:""}
+  </div>
+  <div class="acard" style="--i:5"><h3>How the score works</h3>
+    <div class="kv"><span>💸 Budget</span><b>${a.parts.budget}/35</b></div>
+    <div class="kv"><span>🛡️ Safety</span><b>${a.parts.safety}/30</b></div>
+    <div class="kv"><span>🥗 Balance</span><b>${a.parts.balance}/20</b></div>
+    <div class="kv"><span>🧘 Simplicity</span><b>${a.parts.simple}/15</b></div>
+  </div>
+  <div class="btns">${r.own?`<button class="a press" data-edit="${esc(r.id)}">Edit</button>`:""}<button class="b press" data-cook="${esc(r.id)}">Start cooking →</button></div>`;
+}
+function animateAppraise(){
+  const n=$("#snum"), f=$("#sfg"); if(!n) return;
+  const to=+n.dataset.to, t0=performance.now();
+  requestAnimationFrame(()=>{ f.style.strokeDashoffset=f.dataset.to; document.querySelectorAll(".track i").forEach(i=>i.style.width=i.dataset.w+"%") });
+  (function step(t){const k=Math.min(1,(t-t0)/1300), e=1-Math.pow(1-k,3); n.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(step); else if(to>=85){buzz([20,40,20]);burst(["🏆","✨","🍚"])}})(t0);
 }
 
+/* ================= EDITOR ================= */
+const EMOS=["🍚","🍲","🍜","🍳","🍗","🥩","🐟","🦐","🥘","🍝","🥗","🍠","🌽","🍢","🥞","🍫","🥭","🍌","🧁","🍮"];
+function newDraft(){return {id:null,e:"🍚",n:"",a:"rice",s:2,ing:[{n:"",q:"",p:""},{n:"",q:"",p:""}],st:[{t:"",m:""}],tip:""}}
+function draftFrom(r){return {id:r.id,e:r.e,n:r.n,a:r.a,s:r.s,ing:r.i.map(x=>({n:x[0],q:x[1],p:x[3]??""})),st:r.st.map(s=>({t:s[0],m:s[1]?Math.round(s[1]/60):""})),tip:r.tip||""}}
+function draftRecipe(d){
+  return {id:d.id||"u"+Date.now().toString(36),own:true,a:d.a,e:d.e,n:d.n.trim()||"Untitled recipe",s:d.s,desc:"",
+    i:d.ing.filter(x=>x.n.trim()).map(x=>{const f=dbFind(x.n);return [x.n.trim(),x.q.trim(),f&&!STAPLE.has(f.k)&&f.cat!=="other"?f.k:(f?null:"n:"+norm(x.n)),x.p===""?null:+x.p]}),
+    st:d.st.filter(s=>s.t.trim()).map(s=>[s.t.trim(),s.m?Math.round(+s.m*60):0]),tip:d.tip.trim()};
+}
+function ingRow(x,k){
+  const e=estCost(x.n,x.q), unk=x.n.trim()&&e.cost==null;
+  return `<div class="irow" data-row="${k}">
+    <input class="nm" data-iname="${k}" placeholder="Ingredient, e.g. Eggs" value="${esc(x.n)}">
+    <button class="x" data-deli="${k}" aria-label="Remove">×</button>
+    <input data-iqty="${k}" placeholder="Qty, e.g. 2 pcs" value="${esc(x.q)}" style="grid-column:1/3">
+    <div class="pr ${unk?"unk":""}" id="pr${k}"><input data-ip="${k}" type="number" inputmode="decimal" min="0" placeholder="${e.cost!=null?Math.round(e.cost*10)/10:"?"}" value="${esc(x.p)}"></div>
+  </div>`;
+}
+function stepRow(s,k){
+  return `<div class="srow"><div class="n">${k+1}</div><textarea data-st="${k}" rows="2" placeholder="${k===0?"e.g. Wash the rice and add water to the 1-cup line.":"What happens next?"}">${esc(s.t)}</textarea><button class="x" data-dels="${k}" aria-label="Remove">×</button>
+    <div class="mins">⏱ <input data-sm="${k}" type="number" inputmode="numeric" min="0" placeholder="min" value="${esc(s.m)}"> min timer (optional)</div></div>`;
+}
+function vEditor(){
+  const d=draft;
+  const stashNames=[...stash].map(k=>(PANTRY.find(p=>p[0]===k)||[k,k])[1].replace(/^\S+\s/,"")).concat(custom.map(c=>c.name));
+  return `
+  <div class="bar"><button class="icon-btn press" data-back>${IC.back}</button><div style="font-weight:800">${d.id?"Edit recipe":"New recipe"}</div><div style="width:44px"></div></div>
+  <div class="emos">${EMOS.map(e=>`<button class="press ${d.e===e?"on":""}" data-emo="${e}">${e}</button>`).join("")}</div>
+  <input class="fld big" id="f-name" placeholder="Name your dish" value="${esc(d.n)}" maxlength="60">
+  <label class="lbl">Cooked with</label>
+  <div class="seg">${Object.entries(APPL).map(([k,v])=>`<button class="press ${d.a===k?"on":""}" data-appl="${k}">${v.emoji} ${v.name}</button>`).join("")}</div>
+  <label class="lbl">Servings</label>
+  <div class="stepper"><button data-serv="-1">−</button><b id="servn">${d.s}</b><button data-serv="1">+</button></div>
+  <label class="lbl">Ingredients <span style="text-transform:none;letter-spacing:0;font-weight:600">· price is estimated, type to override</span></label>
+  <div id="irows">${d.ing.map(ingRow).join("")}</div>
+  <button class="addbtn press" data-addi>+ Add ingredient</button>
+  ${stashNames.length?`<div class="quick">${stashNames.slice(0,14).map(n=>`<button class="press" data-quick="${esc(n)}">+ ${esc(n)}</button>`).join("")}</div>`:""}
+  <label class="lbl">Steps</label>
+  <div id="srows">${d.st.map(stepRow).join("")}</div>
+  <button class="addbtn press" data-adds>+ Add step</button>
+  <label class="lbl">Tip (optional)</label>
+  <textarea class="fld" id="f-tip" rows="2" placeholder="Anything future-you should know?">${esc(d.tip)}</textarea>
+  <div class="err" id="err"></div>
+  ${d.id?`<button class="danger" data-del>Delete recipe</button>`:""}
+  <div style="height:40px"></div>
+  <div class="sumbar"><div class="s" id="live"></div><button class="press" data-save>Appraise ✨</button></div>`;
+}
+function updateLive(){
+  const el=$("#live"); if(!el||!draft) return;
+  const r=draftRecipe(draft), a=appraise(r);
+  el.innerHTML=`<b>${peso(a.total$)} · ${fmtT(a.total)}</b>${peso(a.per)}/serving${a.unknown.length?` · ${a.unknown.length} unpriced`:""}`;
+  draft.ing.forEach((x,k)=>{const e=estCost(x.n,x.q),box=$("#pr"+k); if(!box) return; const inp=box.querySelector("input");
+    inp.placeholder=e.cost!=null?Math.round(e.cost*10)/10:"?"; box.classList.toggle("unk",!!x.n.trim()&&e.cost==null)});
+}
+function saveDraft(){
+  const d=draft, err=$("#err");
+  if(!d.n.trim()) {err.textContent="Give your dish a name first."; $("#f-name").focus(); buzz(40); return}
+  if(!d.ing.some(x=>x.n.trim())) {err.textContent="Add at least one ingredient."; buzz(40); return}
+  if(!d.st.some(s=>s.t.trim())) {err.textContent="Add at least one step."; buzz(40); return}
+  const r=draftRecipe(d), a=appraise(r);
+  r.t=a.total; r.c=Math.round(a.total$); r.d=a.diff; r.desc=`Your recipe · ${a.blabel.toLowerCase()} · scored ${a.score}/100`;
+  const ix=mine.findIndex(m=>m.id===r.id); if(ix>=0) mine[ix]=r; else mine.unshift(r);
+  store.set("mine",mine); draft=null; buzz([15,40,15]);
+  history.replaceState(null,"","#/r/"+r.id); location.hash="#/appraise/"+r.id;
+}
+
+/* ================= STASH ================= */
 function vPantry(){
   return `<div class="top"><div><div class="hello">What's in your stash?</div><h1>Cook with<br><em>what you have</em></h1></div></div>
-  <p class="sub">Tap what's in your room. Salt, oil and water are assumed.</p>
-  <div class="pgrid">${PANTRY.map(([k,n])=>`<button class="pchip ${stash.has(k)?"on":""}" data-p="${k}">${n}</button>`).join("")}</div>
+  <p class="sub">Tap what you have, or add your own. Salt, oil and water are assumed.</p>
+  <form class="addrow" id="addf"><input id="addi" placeholder="Add an ingredient, e.g. Bok choy" autocomplete="off" maxlength="40"><button class="press">Add</button></form>
+  <div class="pgrid" id="customs">${customChips()}</div>
+  ${PANTRY_GROUPS.map(([g,items])=>`<label class="lbl">${g}</label><div class="pgrid" style="margin-top:0">${items.map(([k,n])=>`<button class="pchip ${stash.has(k)?"on":""}" data-p="${k}">${n}</button>`).join("")}</div>`).join("")}
   <div id="presults"></div>`;
+}
+function customChips(){return custom.map((c,i)=>`<button class="pchip mine" data-rmc="${i}">${esc(c.name)} <i>✕</i></button>`).join("")}
+function haveIng(x){
+  const k=x[2]; if(k&&stash.has(k)) return true;
+  const n=norm(x[0]); if(!n) return false;
+  return custom.some(c=>(c.key&&c.key===k)||n.includes(norm(c.name))||norm(c.name).includes(n));
 }
 function renderPantry(){
   const el=$("#presults"); if(!el) return;
-  if(!stash.size){el.innerHTML=`<div class="empty"><span class="big">🧺</span>Pick a few ingredients to see what you can make.</div>`;return}
-  const scored=R.map(r=>{
-    const keys=[...new Set(r.i.map(x=>x[2]).filter(Boolean))];
-    // optional/topping ingredients count less: treat names with "optional"/"to serve" as optional
-    const req=r.i.filter(x=>x[2]&&!/optional|to serve|to top/i.test(x[0]+x[1])).map(x=>x[2]);
-    const reqU=[...new Set(req)];
-    const have=reqU.filter(k=>stash.has(k)).length;
-    const miss=r.i.filter(x=>x[2]&&!/optional|to serve|to top/i.test(x[0]+x[1])&&!stash.has(x[2])).map(x=>x[0].split(/[,(]/)[0].trim());
-    return {r,pct:reqU.length?Math.round(have/reqU.length*100):0,miss,keys};
-  }).filter(o=>o.pct>0).sort((a,b)=>b.pct-a.pct||a.miss.length-b.miss.length);
+  if(!stash.size&&!custom.length){el.innerHTML=`<div class="empty"><span class="big">🧺</span>Pick or add a few ingredients to see what you can make.</div>`;return}
+  const opt=x=>/optional|to serve|to top|for rolling|charcoal|foil|skewer|toothpick/i.test(x[0]+" "+x[1]);
+  const scored=all().map(r=>{
+    const req=r.i.filter(x=>x[2]&&!opt(x));
+    const uniq=[...new Map(req.map(x=>[x[2],x])).values()];
+    const have=uniq.filter(haveIng).length;
+    const miss=uniq.filter(x=>!haveIng(x)).map(x=>x[0].split(/[,(]/)[0].trim());
+    return {r,pct:uniq.length?Math.round(have/uniq.length*100):0,miss};
+  }).filter(o=>o.pct>0).sort((a,b)=>b.pct-a.pct||a.miss.length-b.miss.length).slice(0,40);
   el.innerHTML=`<div class="sec"><h3>You can make</h3><span>${scored.length} match${scored.length===1?"":"es"}</span></div>`+
    (scored.length?`<div class="list">${scored.map((o,i)=>card(o.r,i,
      `<div style="margin-top:6px"><span class="match">${o.pct===100?"✓ You have everything":o.pct+"% match"}</span></div>${o.miss.length?`<div class="miss">Need: ${esc(o.miss.slice(0,3).join(", "))}${o.miss.length>3?"…":""}</div>`:""}`)).join("")}</div>`
    :`<div class="empty"><span class="big">🤔</span>No matches yet — add rice or eggs, they go with almost everything.</div>`);
+}
+function addCustom(name){
+  name=name.trim().replace(/\s+/g," "); if(!name) return;
+  const d=dbFind(name);
+  if(d&&PANTRY.some(p=>p[0]===d.k)&&norm(name)===norm((PANTRY.find(p=>p[0]===d.k)[1]).replace(/^\S+\s/,""))){
+    stash.add(d.k); store.set("stash",[...stash]); const b=document.querySelector(`[data-p="${d.k}"]`); b&&b.classList.add("on"); toast("Already in the list — ticked it ✓");
+  } else if(custom.some(c=>norm(c.name)===norm(name))) { toast("Already in your stash"); return }
+  else { custom.push({name,key:d&&!STAPLE.has(d.k)?d.k:null}); store.set("custom",custom); $("#customs").innerHTML=customChips(); toast(`Added ${name} 🧺`) }
+  buzz(12); renderPantry();
+}
+
+/* ================= SAVED ================= */
+function vSaved(){
+  const list=all().filter(r=>saved.has(r.id));
+  return `<div class="top"><div><div class="hello">Your collection</div><h1>Saved<br><em>recipes</em></h1></div></div>
+  ${mine.length?`<div class="sec"><h3>Made by you</h3><span>${mine.length}</span></div><div class="list">${mine.map((r,i)=>card(r,i)).join("")}</div>`:
+   `<button class="hero press" data-go="#/new" style="width:100%;text-align:left;margin-top:22px;min-height:0"><div class="txt"><small>Your kitchen</small><h2>Create your own recipe</h2><p>We'll appraise cost, time, safety and balance.</p><span class="go">Start →</span></div></button>`}
+  <div class="sec"><h3>Hearted</h3><span>${list.length}</span></div>
+  ${list.length?`<div class="list">${list.map((r,i)=>card(r,i)).join("")}</div>`:
+  `<div class="empty" style="padding-top:10px"><span class="big">💛</span>Tap the heart on any recipe to keep it here.</div>`}`;
 }
 
 /* ================= COOK MODE ================= */
 let cookState=null, tick=null;
 function fmtSec(s){const m=Math.floor(s/60),x=s%60;return m? (x? `${m}:${String(x).padStart(2,"0")}`:`${m} min`) : `${x} sec`}
 function clock(s){s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
-
 function openCook(r){
-  cookState={r,i:0,end:null,left:null,running:false,dir:1};
-  awake(true);
+  cookState={r,i:0,end:null,left:null,running:false,dir:1}; awake(true);
   const d=document.createElement("div");d.className="cook";d.id="cook";document.body.appendChild(d);
   d.animate([{transform:"translateY(100%)"},{transform:"none"}],{duration:450,easing:"cubic-bezier(.2,.8,.2,1)"});
   drawCook();
@@ -494,33 +819,26 @@ function closeCook(){
 }
 function drawCook(){
   const s=cookState, r=s.r, total=r.st.length, finished=s.i>=total, d=$("#cook");
-  const step=r.st[s.i]||[];
-  const C=2*Math.PI*78;
+  const step=r.st[s.i]||[], C=2*Math.PI*78;
   if(s.left==null && step[1]) s.left=step[1];
   d.innerHTML=`
    <div class="bar"><button class="icon-btn press" data-close>${IC.close}</button>
-     <div style="font-weight:800;font-size:14px;letter-spacing:-.01em;max-width:60%;text-align:center">${esc(r.n)}</div>
-     <div style="width:44px"></div></div>
+     <div style="font-weight:800;font-size:14px;max-width:60%;text-align:center">${esc(r.n)}</div><div style="width:44px"></div></div>
    <div class="prog">${r.st.map((_,k)=>`<i class="${k<s.i||finished?"done":""}"></i>`).join("")}</div>
    ${finished?`
-   <div class="stage in"><div class="done-emo">${r.e}</div>
-     <div class="k" style="margin-top:18px">All done</div>
-     <div class="big">Kain na! 🍚<br><span style="font-size:16px;color:var(--muted);font-weight:600">Unplug the cooker and enjoy your ${esc(r.n.toLowerCase())}.</span></div></div>
+   <div class="stage in"><div class="done-emo">${esc(r.e)}</div><div class="k" style="margin-top:18px">All done</div>
+     <div class="big">Kain na! 🍚<br><span style="font-size:16px;color:var(--muted);font-weight:600">${r.a==="grill"?"Put out the coals completely and enjoy":"Unplug and enjoy your "+esc(r.n.toLowerCase())}.</span></div></div>
    <div class="cnav"><button class="next press" data-finish>Mark as cooked ✓</button></div>`:`
    <div class="stage ${s.dir>0?"in":"in-back"}">
-     <div class="k">Step ${s.i+1} of ${total}</div>
-     <div class="big">${esc(step[0])}</div>
+     <div class="k">Step ${s.i+1} of ${total}</div><div class="big">${esc(step[0])}</div>
      ${step[1]?`<div class="timer" id="tmr"><svg viewBox="0 0 176 176"><circle class="bg" cx="88" cy="88" r="78"/><circle class="fg" id="arc" cx="88" cy="88" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-s.left/step[1])}"/></svg>
        <div class="mid"><b id="tleft">${clock(s.left)}</b><button data-timer>${s.running?"Pause":s.left<=0?"Reset":s.left<step[1]?"Resume":"Start"}</button></div></div>`:""}
    </div>
    <div class="cnav"><button class="prev press" data-prev ${s.i===0?'style="opacity:.4"':""}>←</button><button class="next press" data-next>${s.i===total-1?"Finish":"Next step"} →</button></div>`}`;
 }
 function setStep(n){
-  const s=cookState; if(!s) return;
-  if(n<0||n>s.r.st.length) return;
-  clearInterval(tick);tick=null;
-  s.dir=n>s.i?1:-1; s.i=n; s.left=null; s.running=false; s.end=null;
-  buzz(15); drawCook();
+  const s=cookState; if(!s||n<0||n>s.r.st.length) return;
+  clearInterval(tick);tick=null; s.dir=n>s.i?1:-1; s.i=n; s.left=null; s.running=false; s.end=null; buzz(15); drawCook();
 }
 function toggleTimer(){
   const s=cookState, dur=s.r.st[s.i][1];
@@ -531,13 +849,9 @@ function toggleTimer(){
     if(!cookState) return clearInterval(tick);
     s.left=(s.end-Date.now())/1000;
     const C=2*Math.PI*78, arc=$("#arc"), tl=$("#tleft");
-    if(arc) arc.style.strokeDashoffset=C*(1-Math.max(0,s.left)/dur);
-    if(tl) tl.textContent=clock(s.left);
-    if(s.left<=0){
-      clearInterval(tick);tick=null;s.running=false;s.left=0;
-      drawCook(); $("#tmr")&&$("#tmr").classList.add("ring");
-      buzz([400,200,400,200,400]); beep(); toast("⏰ Time's up!");
-    }
+    if(arc) arc.style.strokeDashoffset=C*(1-Math.max(0,s.left)/dur); if(tl) tl.textContent=clock(s.left);
+    if(s.left<=0){ clearInterval(tick);tick=null;s.running=false;s.left=0; drawCook(); $("#tmr")&&$("#tmr").classList.add("ring");
+      buzz([400,200,400,200,400]); beep(); toast("⏰ Time's up!") }
   },250);
 }
 function beep(){
@@ -556,53 +870,98 @@ function burst(emojis){
   document.body.appendChild(b);setTimeout(()=>b.remove(),1500);
 }
 
+/* ================= UPDATES (native bridge) ================= */
+function renderUpdate(){
+  const el=$("#upd"); if(!el||!native||!native.updateInfo) return;
+  let info={}; try{info=JSON.parse(native.updateInfo())}catch(e){}
+  if(info.nativeAvailable) el.innerHTML=`<button class="updbar press" data-install>⬆️ <span><b>App update ready</b>Tap to install the new version</span><i>Update</i></button>`;
+  else if(info.webReady) el.innerHTML=`<button class="updbar press" data-reload>✨ <span><b>New recipes & fixes downloaded</b>Tap to refresh</span><i>Refresh</i></button>`;
+  else el.innerHTML="";
+}
+window.onUpdateState=()=>renderUpdate();
+
 /* ================= ROUTER ================= */
-function depth(h){return h.startsWith("#/r/")?1:0}
+function depth(h){return h.startsWith("#/appraise/")||h.startsWith("#/new")||h.startsWith("#/edit/")?2:h.startsWith("#/r/")?1:0}
 function route(){
   const h=location.hash||"#/";
   if(cookState && !h.startsWith("#/cook")){closeCook(); if(h===lastView) return}
-  if(h.startsWith("#/cook/")){const r=byId(h.slice(7)); if(r&&!cookState) openCook(r); return}
+  if(h.startsWith("#/cook/")){const r=byId(decodeURIComponent(h.slice(7))); if(r&&!cookState) openCook(r); return}
   lastView=h;
   const d=depth(h), back=d<prevDepth; prevDepth=d;
   let html, after=null, tab=h;
-  if(h.startsWith("#/r/")){const r=byId(h.slice(4)); if(!r){location.hash="#/";return} html=vRecipe(r); tab=null}
+  if(h.startsWith("#/r/")){const r=byId(decodeURIComponent(h.slice(4))); if(!r){location.hash="#/";return} html=vRecipe(r); tab=null}
+  else if(h.startsWith("#/appraise/")){const r=byId(decodeURIComponent(h.slice(11))); if(!r){location.hash="#/";return} html=vAppraise(r); after=animateAppraise; tab=null}
+  else if(h==="#/new"||h.startsWith("#/edit/")){
+    if(h.startsWith("#/edit/")){const r=byId(decodeURIComponent(h.slice(7))); if(!r){location.hash="#/";return} if(!draft||draft.id!==r.id) draft=draftFrom(r)}
+    else if(!draft||draft.id) draft=newDraft();
+    delArm=false; html=vEditor(); after=updateLive; tab=null}
   else if(h==="#/saved") html=vSaved();
   else if(h==="#/pantry"){html=vPantry(); after=renderPantry}
-  else {html=vHome(); after=renderResults; tab="#/"}
+  else {html=vHome(); after=()=>{renderResults();renderUpdate()}; tab="#/"}
   app.innerHTML=`<div class="view ${back?"enter-back":"enter"}" id="view">${html}</div>`;
   after&&after();
   nav.classList.toggle("hide",!tab);
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.go===tab));
   const q=$("#q"); if(q) q.addEventListener("input",e=>{query=e.target.value;renderResults()});
+  const f=$("#addf"); if(f) f.addEventListener("submit",e=>{e.preventDefault();const i=$("#addi");addCustom(i.value);i.value=""});
 }
 window.addEventListener("hashchange",route);
 
 /* ================= EVENTS ================= */
+document.addEventListener("input",e=>{
+  if(!draft) return; const t=e.target, ds=t.dataset;
+  if(t.id==="f-name") draft.n=t.value;
+  else if(t.id==="f-tip") draft.tip=t.value;
+  else if(ds.iname!==undefined) draft.ing[+ds.iname].n=t.value;
+  else if(ds.iqty!==undefined) draft.ing[+ds.iqty].q=t.value;
+  else if(ds.ip!==undefined) draft.ing[+ds.ip].p=t.value;
+  else if(ds.st!==undefined) draft.st[+ds.st].t=t.value;
+  else if(ds.sm!==undefined) draft.st[+ds.sm].m=t.value;
+  else return;
+  if(t.tagName==="TEXTAREA"){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+  $("#err")&&($("#err").textContent=""); updateLive();
+});
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-heart],[data-open],[data-f],[data-go],[data-back],[data-ing],[data-cook],[data-p],[data-close],[data-next],[data-prev],[data-timer],[data-finish]");
+  const t=e.target.closest("[data-heart],[data-open],[data-f],[data-go],[data-back],[data-ing],[data-cook],[data-p],[data-close],[data-next],[data-prev],[data-timer],[data-finish],[data-appraise],[data-edit],[data-emo],[data-appl],[data-serv],[data-addi],[data-deli],[data-adds],[data-dels],[data-quick],[data-save],[data-del],[data-rmc],[data-install],[data-reload],[data-new]");
   if(!t) return;
   const ds=t.dataset;
   if(ds.heart){e.stopPropagation();const id=ds.heart;
     saved.has(id)?saved.delete(id):saved.add(id); store.set("saved",[...saved]); buzz(12);
-    document.querySelectorAll(`[data-heart="${id}"]`).forEach(h=>{h.classList.toggle("on",saved.has(id));h.innerHTML=IC.heart(saved.has(id))});
+    document.querySelectorAll(`[data-heart="${CSS.escape(id)}"]`).forEach(h=>{h.classList.toggle("on",saved.has(id));h.innerHTML=IC.heart(saved.has(id))});
     toast(saved.has(id)?"Saved 💛":"Removed from saved");
-    if(location.hash==="#/saved"&&!saved.has(id)) setTimeout(route,350);
-    return}
-  if(ds.open){location.hash="#/r/"+ds.open;return}
+    if(location.hash==="#/saved"&&!saved.has(id)) setTimeout(route,350); return}
+  if(ds.open){location.hash="#/r/"+encodeURIComponent(ds.open);return}
   if(ds.f){filter=ds.f;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c.dataset.f===filter));renderResults();buzz(8);return}
-  if(ds.go){if(location.hash!==ds.go) location.hash=ds.go; return}
+  if(ds.go){if(ds.go==="#/new"&&draft&&draft.id) draft=null; if(location.hash!==ds.go) location.hash=ds.go; return}
   if("back" in ds){history.length>1?history.back():location.hash="#/";return}
-  if(ds.ing!==undefined){const r=byId(location.hash.slice(4)),k=+ds.ing,ck=checks[r.id];
+  if(ds.ing!==undefined){const r=byId(decodeURIComponent(location.hash.slice(4))),k=+ds.ing,ck=checks[r.id];
     ck.has(k)?ck.delete(k):ck.add(k); t.classList.toggle("on",ck.has(k)); buzz(8);
     $("#ingc").textContent=`${ck.size}/${r.i.length} ready`; if(ck.size===r.i.length) toast("All set — let's cook! 🔥"); return}
-  if(ds.cook){location.hash="#/cook/"+ds.cook;return}
+  if(ds.cook){location.hash="#/cook/"+encodeURIComponent(ds.cook);return}
+  if(ds.appraise){location.hash="#/appraise/"+encodeURIComponent(ds.appraise);return}
+  if(ds.edit){draft=null;location.hash="#/edit/"+encodeURIComponent(ds.edit);return}
   if(ds.p){const k=ds.p; stash.has(k)?stash.delete(k):stash.add(k); store.set("stash",[...stash]); t.classList.toggle("on",stash.has(k)); buzz(8); renderPantry(); return}
+  if(ds.rmc!==undefined){const c=custom.splice(+ds.rmc,1)[0]; store.set("custom",custom); t.animate([{transform:"scale(1)",opacity:1},{transform:"scale(.6)",opacity:0}],{duration:200}).onfinish=()=>{$("#customs").innerHTML=customChips();renderPantry()}; toast(`Removed ${c.name}`); return}
   if("close" in ds){history.back();return}
   if("next" in ds){setStep(cookState.i+1);return}
   if("prev" in ds){if(cookState.i>0) setStep(cookState.i-1);return}
   if("timer" in ds){toggleTimer();return}
   if("finish" in ds){cooked++;store.set("cooked",cooked);burst(["🍚","✨","🎉",cookState.r.e,"🔥"]);buzz([30,60,30]);
     toast(`Meal #${cooked} cooked! 🎉`);setTimeout(()=>history.back(),700);return}
+  // editor
+  if(ds.emo){draft.e=ds.emo;document.querySelectorAll("[data-emo]").forEach(b=>b.classList.toggle("on",b.dataset.emo===draft.e));buzz(8);return}
+  if(ds.appl){draft.a=ds.appl;document.querySelectorAll("[data-appl]").forEach(b=>b.classList.toggle("on",b.dataset.appl===draft.a));buzz(8);updateLive();return}
+  if(ds.serv){draft.s=Math.min(20,Math.max(1,draft.s+ +ds.serv));$("#servn").textContent=draft.s;buzz(8);updateLive();return}
+  if("addi" in ds||ds.quick){draft.ing.push({n:ds.quick||"",q:"",p:""});$("#irows").innerHTML=draft.ing.map(ingRow).join("");
+    const ins=document.querySelectorAll(ds.quick?"[data-iqty]":"[data-iname]"); ins[ins.length-1].focus(); if(ds.quick) t.remove(); updateLive(); return}
+  if(ds.deli!==undefined){draft.ing.splice(+ds.deli,1); if(!draft.ing.length) draft.ing.push({n:"",q:"",p:""}); $("#irows").innerHTML=draft.ing.map(ingRow).join(""); updateLive(); return}
+  if("adds" in ds){draft.st.push({t:"",m:""});$("#srows").innerHTML=draft.st.map(stepRow).join("");const a=document.querySelectorAll("[data-st]");a[a.length-1].focus();return}
+  if(ds.dels!==undefined){draft.st.splice(+ds.dels,1); if(!draft.st.length) draft.st.push({t:"",m:""}); $("#srows").innerHTML=draft.st.map(stepRow).join(""); updateLive(); return}
+  if("save" in ds){saveDraft();return}
+  if("del" in ds){ if(!delArm){delArm=true;t.textContent="Tap again to delete for good";buzz(30);return}
+    const id=draft.id; mine=mine.filter(m=>m.id!==id); saved.delete(id); store.set("mine",mine); store.set("saved",[...saved]); draft=null; toast("Recipe deleted"); location.hash="#/"; return}
+  if("install" in ds){try{native.installUpdate();toast("Downloading update…")}catch(err){} return}
+  if("reload" in ds){try{native.reloadApp()}catch(err){location.reload()} return}
 });
 // swipe between steps in cook mode
 let sx=null;
@@ -612,6 +971,7 @@ document.addEventListener("touchend",e=>{if(!cookState||sx==null)return;const dx
 
 if(!location.hash) history.replaceState(null,"","#/");
 route();
+try{native&&native.ready&&native.ready()}catch(e){}
 </script>
 </body>
 </html>
